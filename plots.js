@@ -87,10 +87,16 @@ function mountGraph(i){
   const W=$('#plot').clientWidth<450?400:660,H=W===400?320:365,L=65,R=W-24,T=26,B=H-57
   const X=x=>L+(x-a)/(b-a)*(R-L),Y=y=>B-(y-c)/(d-c)*(B-T)
   const fmt=(x,r)=>Math.abs(x)<1e-10?'0':Math.abs(x)>9999?x.toExponential(1):fixed(x,Math.min(5,Math.max(1,2-Math.floor(Math.log10(r)))))
-  const axis=(n,h)=>seq(n+1,j=>{
-   const z=h?a+(b-a)*j/n:c+(d-c)*j/n,p=h?X(z):Y(z)
+  const axis=(n,h)=>{
+   const lo=h?a:c,hi=h?b:d,raw=(hi-lo)/n,base=10**Math.floor(Math.log10(raw))
+   const unit=[1,2,2.5,5,10].reduce((v,z)=>Math.abs(z*base-raw)<Math.abs(v*base-raw)?z:v)*base
+   const step=h&&[8,10,12,13,16,17].includes(i)?Math.max(1,Math.round(unit)):unit
+   const first=Math.ceil(lo/step-1e-8),last=Math.floor(hi/step+1e-8)
+   return seq(last-first+1,j=>{
+   const z=(first+j)*step,p=h?X(z):Y(z)
    return `<path stroke="#383453" d="${h?'M'+p+' '+T+'V'+B:'M'+L+' '+p+'H'+R}"/><text x="${h?p:L-9}" y="${h?B+23:p+5}" text-anchor="${h?'middle':'end'}">${fmt(z,h?b-a:d-c)}</text>`
-  }).join('')
+   }).join('')
+  }
   const paths=lines.map(({points,style},j)=>{
    let start=true,D=''
    for(const pt of points){if(!pt){start=true;continue}D+=(start?'M':'L')+X(pt[0]).toFixed(3)+' '+Y(pt[1]).toFixed(3)+' ';start=false}
