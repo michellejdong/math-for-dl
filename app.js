@@ -33,7 +33,7 @@ function save(){try{localStorage.setItem('math-for-dl-v1',JSON.stringify(state))
 const xp=()=>Object.values(state.done).reduce((a,b)=>a+b,0)
 const complete=i=>['read','plot','lab','q0','q1'].every(k=>state.done[k+'-'+i])
 const mastered=()=>lessons.filter((_,i)=>complete(i)).length
-const current=()=>{const n=lessons.findIndex((l,i)=>!complete(i));return complete(state.last)?Math.max(n,0):state.last}
+const current=()=>{if(!xp())return 0;const n=lessons.findIndex((l,i)=>!complete(i));return complete(state.last)?Math.max(n,0):state.last}
 function streak(){let d=day()-(state.days[day()]?0:1),s=0;while(state.days[d--])s++;return s}
 let tt
 function toast(msg){clearTimeout(tt);$('#toast').textContent=msg;$('#toast').classList.add('show');tt=setTimeout(()=>$('#toast').classList.remove('show'),2700)}
