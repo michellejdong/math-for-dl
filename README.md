@@ -4,6 +4,8 @@
 
 An independent, interactive companion to the mathematics of deep learning for [Waterloo AMATH 446 / 646](https://uwaterloo.ca/applied-mathematics/current-undergraduates/undergraduate-course-list). Follow Pixel the cat through four worlds, from a single affine neuron to a bound on how well a model might generalize.
 
+[![Math for DL course map with Pixel overlooking four illustrated worlds for neural networks, approximation, optimization and generalization](https://github.com/user-attachments/assets/8bf1ff99-753c-4cce-8ba5-b931b0e55922)](https://michellejdong.github.io/math-for-dl/)
+
 ## Try a ten-minute experiment
 
 Open [The power of depth](https://michellejdong.github.io/math-for-dl/#lesson/7/graph). Predict how many peaks you will see after five folds. Move the depth slider, inspect the graph, then open **Python lab** and implement the same map. The **Lesson** tab explains why every fold doubles the number of linear pieces.
