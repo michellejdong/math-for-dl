@@ -73,7 +73,7 @@ const ink=['#bc9dff','#ffd277','#65edcf']
 function plotFrame(i){
  const g=graphs[i]
  return `<div class="gridTwo"><div class="panel"><h2>${g.title}</h2><div id="plot"></div><div id="readout" class="formula"></div></div><aside class="panel"><div class="row"><h3>Controls</h3><button class="iconbtn" id="resetPlot" aria-label="Reset graph" title="Reset">${icon('reset')}</button></div>
- ${g.knobs.map((k,j)=>`<label class="knob"><span class="row">${k.label}<output id="value${j}"></output></span><input type="range" min="${k.min}" max="${k.max}" step="${k.step}" value="${k.start}" id="knob${j}"></label>`).join('')}
+ ${g.knobs.map((k,j)=>`<label class="knob"><span class="row">${k.label}<output id="value${j}"></output></span><input type="range" aria-label="${k.label}" min="${k.min}" max="${k.max}" step="${k.step}" value="${k.start}" id="knob${j}"></label>`).join('')}
  <div class="quest"><div class="label">${icon('target')} Graph quest · 20 XP</div><p>${g.goal}</p><details><summary>Show hint</summary>${g.hint}</details><div id="goal" role="status"></div></div></aside></div>`
 }
 function mountGraph(i){

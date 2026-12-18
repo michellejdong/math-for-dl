@@ -52,7 +52,7 @@ function header(){
 const foot=()=>`<footer><div class="wrap row"><span>Math for DL &nbsp; · &nbsp; Independent study guide for <a href="https://uwaterloo.ca/applied-mathematics/current-undergraduates/undergraduate-course-list" target="_blank" rel="noopener">AMATH 446 / 646</a></span><a href="#progress">${persist?'Progress saved in this browser':'Progress is temporary'}</a></div></footer>`
 function home(){
  let n=current(),today=state.days[day()]||[]
- return `<section class="hero">${Array.from({length:25},(_,i)=>`<i class="spark" style="left:${(i*37+2)%100}%;top:${(i*13+7)%85}%;width:${i%5+4}px;aspect-ratio:1;animation-delay:-${i*.72}s"></i>`).join('')}
+ return `<section class="hero">${Array.from({length:25},(_,i)=>`<i class="spark" style="left:${i%5===0?2:48+(i*37)%51}%;top:${(i*13+7)%85}%;width:${i%5+4}px;aspect-ratio:1;animation-delay:-${i*.72}s"></i>`).join('')}
  <div class="wrap"><div class="eyebrow">${pixel('star',18)} AMATH 446 / 646</div><h1>Math for <span>DL</span></h1>
  <p>Explore the mathematics of deep learning through interactive graphs, coding labs, and quests.</p>
  <div class="flow actions"><a class="btn primary" href="#lesson/${n}">${icon('play',19)}${xp()?'Continue learning':'Start learning'}</a><a class="btn" href="#quiz">${pixel('swords',22)}Quick quiz</a></div></div>
@@ -120,7 +120,7 @@ function labBody(i){
  <textarea aria-label="Python editor" id="editor" spellcheck="false" autocorrect="off" autocapitalize="off" rows="10">${esc(state.drafts[i]??l.starter)}</textarea>
  <div class="row flow"><button class="btn primary" id="run">${icon('play',17)} Run tests</button><small>Ctrl / ⌘ + Enter</small></div>
  <div id="codeOut" role="status"></div></div></div>
- <aside><div class="panel"><h3>Test cases</h3><div id="cases"></div></div>
+ <aside><div class="panel"><h3>Test cases</h3><div id="cases" aria-live="polite"></div></div>
  <div class="panel"><h3>Lab guide</h3><details><summary>Show hint</summary>${l.hint}</details>
  <details><summary>Compare a solution</summary><pre>${esc(l.solution)}</pre><button class="chip" id="loadCode">Load solution</button></details>
  <small>Runs locally in a browser-based Python interpreter. Try print() to inspect intermediate values.</small></div></aside></div>`
@@ -149,10 +149,12 @@ function mountLab(i){
   const out=$('#codeOut')
   btn.disabled=true;out.textContent='Running…'
   const job=worker=new Worker('python-worker.js')
+  ed.readOnly=true;$('#restore').disabled=true;$('#loadCode').disabled=true
   const timeout=setTimeout(()=>finish({error:'Time limit reached. Check your loop condition.'}),5500)
   function finish({answers,error,output}){
    clearTimeout(timeout);job.terminate();btn.disabled=false
    if(!document.body.contains(out))return
+   ed.readOnly=false;$('#restore').disabled=false;$('#loadCode').disabled=false
    let ok=showResults(answers)
    if(ok){award('lab-'+i,30);updateTabs()}
    out.innerHTML=`<p class="${ok?'good':'bad'}">${ok?'All tests passed!':esc(error||'Check the highlighted results and try again.')}</p>${output?'<pre>'+esc(output)+'</pre>':''}`
@@ -278,6 +280,7 @@ function setupPage(){
 function dialog(html){
  const d=$('#modal')
  d.innerHTML=`<button class="iconbtn close" data-action="close" aria-label="Close">${icon('x',23)}</button>${html}`
+ d.setAttribute('aria-label',d.querySelector('h2')?.textContent||'Study tools')
  if(!d.open)d.showModal()
  d.scrollTop=0
 }
